@@ -21,6 +21,8 @@ def sha256(path: Path) -> str:
 
 def main() -> None:
     manifest = json.loads((SITE / "package-manifest.json").read_text(encoding="utf-8"))
+    executable = manifest["celesteExecutable"]
+    assert executable == {"url": "https://a-faus.github.io/celeste-browser/data/Celeste.exe", "size": 2573824, "sha256": "3ee734ec8c767f638e9a7c2cbc07109f0a0bf1eb1973dbe447e99144ca9e7dd9"}
     runtime = manifest["everestRuntime"]
     assert runtime["id"] == "everest-framework-v1-6771"
     assert runtime["version"] == "1.6771.0"
@@ -54,10 +56,14 @@ def main() -> None:
     assert all("/mmdl/" not in item["url"] and "files.gamebanana.com" not in item["url"] for item in mods)
     boot = (SITE / "public-boot.mjs").read_text(encoding="utf-8")
     assert "public-celeste-ranked-v1" in boot
-    assert 'await ensureCelesteExecutable(root);' in boot
-    assert "Choose Celeste file" in (SITE / "game.html").read_text(encoding="utf-8")
-    assert "first launch in a browser profile" in (SITE / "game.html").read_text(encoding="utf-8")
-    assert "orig/Celeste.exe" in (SITE / "game.html").read_text(encoding="utf-8")
+    assert 'await ensureCelesteExecutable(root, manifest.celesteExecutable);' in boot
+    assert "Downloading the shared Celeste executable" in boot
+    assert "source.sha256.toLowerCase()" in boot
+    assert "manifest.celesteExecutable" in boot
+    page = (SITE / "game.html").read_text(encoding="utf-8")
+    assert "Select Celeste file manually" in page
+    assert "No Steam installation is needed on this Chromebook." in page
+    assert "orig/Celeste.exe" not in page
     assert "await writeBytes(root, 'Celeste.exe', bytes)" in boot
     assert "'celeste.dll'" in boot
     assert "'.PublicCelesteAssembly-v1'" in boot
@@ -85,7 +91,7 @@ def main() -> None:
     assert (SITE / "_framework" / "dotnet-vanilla.js").is_file()
     page = (SITE / "game.html").read_text(encoding="utf-8")
     assert "assets/app-C4OZP-O4.css" in page
-    assert "public-boot.mjs?hell-gym-mods-v49" in page
+    assert "public-boot.mjs?hell-gym-mods-v50" in page
     assert "await root.getFileHandle('.ContentExists', {create:true})" in boot
     assert "fs.readdir('/libsdl/Celeste/Mods')" in boot
     assert "fs.readFile(`/libsdl/Celeste/Mods/${pkg.file}`)" in boot
