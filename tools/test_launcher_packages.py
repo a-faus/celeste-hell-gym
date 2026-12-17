@@ -105,7 +105,7 @@ def main() -> None:
     assert 'installSaveRouting("hell-gym")' in runtime
     assert '"name": "dotnet.native.hell-gym-v1.js"' in (SITE / "_framework" / "dotnet-vanilla.js").read_text(encoding="utf-8")
     assert "PatchCeleste(true)" in boot
-    assert "launcher-v8" in boot
+    assert "everest-v9" in boot
     assert "markerValue === pkg.id" in boot
     assert "await syncEverestLoaderAssemblies(root)" in boot
     saves = (SITE / "shared-saves.mjs").read_text(encoding="utf-8")
