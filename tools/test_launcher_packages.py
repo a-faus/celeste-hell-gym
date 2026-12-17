@@ -55,7 +55,8 @@ def main() -> None:
     boot = (SITE / "public-boot.mjs").read_text(encoding="utf-8")
     assert "public-celeste-ranked-v1" in boot
     assert 'await ensureCelesteExecutable(root);' in boot
-    assert "Choose game assembly" in (SITE / "game.html").read_text(encoding="utf-8")
+    assert "Choose Celeste file" in (SITE / "game.html").read_text(encoding="utf-8")
+    assert "first launch in a browser profile" in (SITE / "game.html").read_text(encoding="utf-8")
     assert "orig/Celeste.exe" in (SITE / "game.html").read_text(encoding="utf-8")
     assert "await writeBytes(root, 'Celeste.exe', bytes)" in boot
     assert "'celeste.dll'" in boot
@@ -84,7 +85,7 @@ def main() -> None:
     assert (SITE / "_framework" / "dotnet-vanilla.js").is_file()
     page = (SITE / "game.html").read_text(encoding="utf-8")
     assert "assets/app-C4OZP-O4.css" in page
-    assert "public-boot.mjs?hell-gym-mods-v48" in page
+    assert "public-boot.mjs?hell-gym-mods-v49" in page
     assert "await root.getFileHandle('.ContentExists', {create:true})" in boot
     assert "fs.readdir('/libsdl/Celeste/Mods')" in boot
     assert "fs.readFile(`/libsdl/Celeste/Mods/${pkg.file}`)" in boot
@@ -106,7 +107,12 @@ def main() -> None:
     assert 'installSaveRouting("hell-gym")' in runtime
     assert '"name": "dotnet.native.hell-gym-v1.js"' in (SITE / "_framework" / "dotnet-vanilla.js").read_text(encoding="utf-8")
     assert "PatchCeleste(true)" in boot
-    assert "everest-v11" in boot
+    assert "everest-v12" in boot
+    assert "containsAscii(assemblyBytes, 'Celeste.Mod.Everest')" in boot
+    assert "writeBytes(root, 'CustomCeleste.dll', patchedAssembly)" in boot
+    assert "writeBytes(everestFolder, 'MMHOOK_Celeste.dll', generatedHook)" in boot
+    assert "writeBytes(root, 'MMHOOK_Celeste.dll', generatedHook)" in boot
+    assert "await hashHex(patchedAssembly)" in boot and "await hashHex(generatedHook)" in boot
     assert "markerValue === pkg.id" in boot
     assert "await syncEverestLoaderAssemblies(root)" in boot
     saves = (SITE / "shared-saves.mjs").read_text(encoding="utf-8")

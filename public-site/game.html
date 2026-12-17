@@ -18,13 +18,13 @@
       <h1 id="title">Preparing Hell Gym</h1>
       <p id="status" role="status" aria-live="polite">Checking browser support…</p>
       <progress id="progress" max="100" value="0"></progress>
-      <p class="small">Select a clean Celeste assembly when asked. If Everest is installed, choose orig/Celeste.exe from your FNA Celeste folder. The file stays in this browser and is never uploaded. The launcher then prepares the base game, Everest, and Hell Gym with only its required helpers.</p>
-      <button id="select-celeste-exe" class="button" type="button" style="display:none">Choose game assembly</button>
+      <p class="small">Play starts the game automatically. On the first launch in a browser profile, choose the clean Celeste.exe from your FNA Celeste installation so Everest can patch it. If Everest is already installed, choose orig/Celeste.exe. The file stays in this browser and is never uploaded. Later launches go straight to the game.</p>
+      <button id="select-celeste-exe" class="button" type="button" style="display:none">Choose Celeste file</button>
       <input id="celeste-exe" type="file" accept=".dll,.exe,application/vnd.microsoft.portable-executable" style="display:none" />
       <button id="retry" class="button">Try again</button>
       <a href="./index.html">Back to Hell Gym</a>
     </main>
   </div>
-  <script type="module" src="./public-boot.mjs?hell-gym-mods-v48"></script>
+  <script type="module" src="./public-boot.mjs?hell-gym-mods-v49"></script>
 </body>
 </html>
