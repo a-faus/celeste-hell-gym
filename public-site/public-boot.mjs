@@ -314,8 +314,8 @@ async function start() {
   await writeText(root, '.PublicGameReady', 'hell-gym-ready-v1');
   progress.value = 100;
   status.textContent = 'Starting the browser game runtime…';
-  globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v2', import.meta.url).href;
-  await import('./assets/app-Dim-7I7w.js?hell-gym-mods-v2');
+  globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v3', import.meta.url).href;
+  await import('./assets/app-Cw44jw9f.js?hell-gym-mods-v3');
   await waitForGameReady();
 
   const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}`;
