@@ -23,7 +23,7 @@ The official Hell Gym archive lists nine required helpers. The selected helper p
 
 ## Browser storage
 
-The browser reuses the Celeste base game and Everest runtime in the existing a-faus Ranked data folder to avoid storing a second 868 MB copy. On each start, this page clears the active mod folder and installs only this map's listed archives. Saves stay local on this device and are not uploaded or synced between browsers.
+The browser reuses the Celeste base game and Everest runtime already stored by the a-faus Ranked launcher, avoiding another 868 MB copy. Hell Gym has its own browser mod folder and installs only the 10 archives listed above. Mauve Old and Ranked keep their own mod folders. Saves stay local in this browser profile and are not uploaded.
 
 ## Development and verification
 
