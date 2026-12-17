@@ -1,6 +1,6 @@
 // Base data is fetched from a-faus/celeste-browser. Mod ZIPs are fetched from
 // source URLs recorded in the package manifest and are not mirrored in this repo.
-import {migrateSharedSaves, installSaveRouting, withSaveSession} from './shared-saves.mjs?mauve-saves-v5';
+import {migrateSharedSaves, installSaveRouting, withSaveSession} from './shared-saves.mjs?mauve-saves-v6';
 
 const MODE = 'hell-gym';
 const NAMESPACE = 'public-celeste-ranked-v1';
@@ -378,8 +378,8 @@ async function start() {
     subtitle: '',
     url: 'https://github.com/a-faus/celeste-hell-gym',
   };
-  globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v7', import.meta.url).href;
-  await import('./assets/app-CIhb_M9T.js?hell-gym-mods-v14');
+  globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v8', import.meta.url).href;
+  await import('./assets/app-CIhb_M9T.js?hell-gym-mods-v16');
   await waitForGameReady();
 
   const fs = globalThis.wasm?.Module?.FS;
