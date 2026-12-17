@@ -373,8 +373,9 @@ async function start() {
     subtitle: '',
     url: 'https://github.com/a-faus/celeste-hell-gym',
   };
+  globalThis.__CELESTE_LAUNCHER_MODE__ = MODE;
   globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v8', import.meta.url).href;
-  await import('./assets/app-CIhb_M9T.js?hell-gym-mods-v16');
+  await import('./assets/app-lSOmhaWo.js?hell-gym-mods-v22');
   await waitForGameReady();
 
   const fs = globalThis.wasm?.Module?.FS;
