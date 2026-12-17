@@ -1,5 +1,7 @@
 # Celeste Hell Gym browser launcher
 
+**Play online:** [Hell Gym browser launcher](https://a-faus.github.io/celeste-hell-gym/)
+
 This GitHub Pages project launches Hell Gym through the Webleste browser port. It prepares the shared Celeste base data, installs the official Everest 1.6722.0 stable runtime, installs Hell Gym with its required helpers, then opens the game.
 
 ## Mod archives
