@@ -1,20 +1,20 @@
 {
-  "everestVersion": "1.6696.0",
-  "frameworkFiles": 60,
+  "everestVersion": "1.6771.0",
+  "frameworkFiles": 34,
   "randomizerFiles": 0,
   "saveFiles": 0,
   "package": {
-    "id": "everest-framework-v1-6696",
-    "version": "1.6696.0",
-    "assemblySha256": "943c73c440ca23df81750a4725e6142ddccbf319b357e4eb032235d3f3db621c",
+    "id": "everest-framework-v1-6771",
+    "version": "1.6771.0",
+    "assemblySha256": "636fd0740c4446bee2ef1fd2c66e60d6ddbb7057ea979afbbe2daa62e6167bc6",
     "hookSha256": "a8cc01e8a1d5a72dc64e2a411f2243fc5c22bb303cb80e93c1c799902fc638e5",
-    "bytes": 9108613,
-    "files": 60,
+    "bytes": 7810391,
+    "files": 34,
     "chunks": [
       {
         "url": "./data/everest-framework.tar.gz",
-        "size": 9108613,
-        "sha256": "6aa616e3095fde4c0e9fc961d99b8273819ec4a7f07742ad3e914491468dcb6f"
+        "size": 7810391,
+        "sha256": "16db45a80b6b9cec8b3f8a7bbac347d8791d326d7de3bf5e95bf99abe74ac753"
       }
     ]
   }

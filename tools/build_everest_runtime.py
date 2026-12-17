@@ -18,8 +18,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "public-site"
-PACKAGE_ID = "everest-framework-v1-6696"
-EVEREST_VERSION = "1.6696.0"
+PACKAGE_ID = "everest-framework-v1-6771"
+EVEREST_VERSION = "1.6771.0"
 
 
 def clean_name(raw: str) -> str:

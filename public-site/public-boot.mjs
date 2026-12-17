@@ -4,7 +4,7 @@ import {migrateSharedSaves, installSaveRouting, withSaveSession} from './shared-
 
 const MODE = 'hell-gym';
 const NAMESPACE = 'public-celeste-ranked-v1';
-const MANIFEST_URL = './package-manifest.json?hell-gym-package-v2';
+const MANIFEST_URL = './package-manifest.json?hell-gym-package-v3';
 const DISPLAY_NAME = "Hell Gym";
 const EXPECTED_MOD_COUNT = 10;
 const status = document.querySelector('#status');
@@ -214,11 +214,14 @@ function prepareExecutablePatchSource() {
 
 async function verifyEverestAssembliesInOPFS(root, pkg) {
   const everest = await root.getDirectoryHandle('Celeste').then(folder => folder.getDirectoryHandle('Everest'));
-  for (const [name, expected] of [['Celeste.Mod.mm.dll', pkg.assemblySha256], ['MMHOOK_Celeste.dll', pkg.hookSha256]]) {
-    const nested = await everest.getFileHandle(name).then(handle => handle.getFile());
-    const topLevel = await root.getFileHandle(name).then(handle => handle.getFile());
-    if (await hashHex(await nested.arrayBuffer()) !== expected) throw new Error(`The installed Everest file ${name} failed its integrity check.`);
-    if (await hashHex(await topLevel.arrayBuffer()) !== expected) throw new Error(`The loader copy of Everest file ${name} failed its integrity check.`);
+  for (const folder of [everest, root]) {
+    const assembly = await folder.getFileHandle('Celeste.Mod.mm.dll').then(handle => handle.getFile());
+    if (await hashHex(await assembly.arrayBuffer()) !== pkg.assemblySha256) throw new Error('The installed Everest assembly failed its integrity check.');
+  }
+  // Webleste regenerates MMHOOK_Celeste.dll during the patch, so its hash changes after the first launch.
+  for (const folder of [everest, root]) {
+    const hook = await folder.getFileHandle('MMHOOK_Celeste.dll').then(handle => handle.getFile());
+    if (!hook.size) throw new Error('The generated Everest hook assembly is missing.');
   }
 }
 
@@ -264,8 +267,7 @@ async function installEverestRuntime(root, pkg) {
 		const runtimeFile = await everest.getFileHandle('Celeste.Mod.mm.dll').then(handle => handle.getFile());
 		const hookFile = await everest.getFileHandle('MMHOOK_Celeste.dll').then(handle => handle.getFile());
 		installed = markerValue === pkg.id && runtimeFile.size > 0 &&
-			await hashHex(await runtimeFile.arrayBuffer()) === pkg.assemblySha256 && hookFile.size > 0 &&
-			await hashHex(await hookFile.arrayBuffer()) === pkg.hookSha256;
+			await hashHex(await runtimeFile.arrayBuffer()) === pkg.assemblySha256 && hookFile.size > 0;
   } catch (error) {
     if (!['NotFoundError', 'TypeMismatchError'].includes(error.name)) throw error;
   }
@@ -418,7 +420,7 @@ async function start() {
   // This marker must change whenever the browser patcher changes its Everest
   // integration. Earlier launchers could reuse a vanilla Webleste patch here,
   // which boots the game while silently skipping Everest and every installed map.
-  const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}-everest-v10`;
+  const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}-everest-v11`;
 	await backupAndRemoveLegacyCelesteDll(root);
   prepareExecutablePatchSource();
   let patched = false;
@@ -430,7 +432,7 @@ async function start() {
     const everest = await root.getDirectoryHandle('Celeste').then(folder => folder.getDirectoryHandle('Everest'));
     const runtimeAssembly = await everest.getFileHandle('Celeste.Mod.mm.dll');
     const runtimeFile = await runtimeAssembly.getFile();
-    patched = markerValue === `${manifest.everestRuntime.id}:everest-v10` && assemblyFile.size > 0 &&
+    patched = markerValue === `${manifest.everestRuntime.id}:everest-v11` && assemblyFile.size > 0 &&
       runtimeFile.size > 0 && await hashHex(await runtimeFile.arrayBuffer()) === manifest.everestRuntime.assemblySha256;
   } catch (error) {
     if (!['NotFoundError', 'TypeMismatchError'].includes(error.name)) throw error;
@@ -449,7 +451,7 @@ async function start() {
       await root.removeEntry('.PublicCelesteAssembly-v1').catch(() => {});
       throw new Error(`Webleste could not patch this Celeste file with Everest ${manifest.everestRuntime.version}. Retry with the clean original, such as orig/Celeste.exe from an Everest install.`);
     }
-    await writeText(root, patchMarker, `${manifest.everestRuntime.id}:everest-v10`);
+    await writeText(root, patchMarker, `${manifest.everestRuntime.id}:everest-v11`);
     status.textContent = 'Restarting Celeste to load the verified Everest runtime…';
     location.reload();
     return;
