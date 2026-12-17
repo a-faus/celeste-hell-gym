@@ -314,7 +314,7 @@ async function start() {
   await writeText(root, '.PublicGameReady', 'hell-gym-ready-v1');
   progress.value = 100;
   status.textContent = 'Starting the browser game runtime…';
-  await import('./assets/index-9lMdcnsS.js?hell-gym-only-v1');
+  await import('./assets/app-CNGNOD98.js?hell-gym-mods-v1');
   await waitForGameReady();
 
   const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}`;
