@@ -50,7 +50,7 @@ def main() -> None:
     assert all("/mmdl/" not in item["url"] and "files.gamebanana.com" not in item["url"] for item in mods)
     boot = (SITE / "public-boot.mjs").read_text(encoding="utf-8")
     assert "public-celeste-ranked-v1" in boot
-    app = (SITE / "assets" / "app-1RCCx03f.js").read_text(encoding="utf-8")
+    app = (SITE / "assets" / "app-CIhb_M9T.js").read_text(encoding="utf-8")
     assert "public-celeste-ranked-v1" in app
     assert "public-celeste-mauve-v1" not in app
     assert "browser mod archives into" in app
@@ -60,7 +60,7 @@ def main() -> None:
     assert (SITE / "_framework" / "dotnet.native.vwx8rc7ccu.wasm0.gz").is_file()
     assert "Celeste runtime initialization failed" in app
     assert "Unexpected files in the temporary Celeste folder" not in app
-    assert "assets/app-1RCCx03f.js" in boot
+    assert "assets/app-CIhb_M9T.js" in boot
     assert "__CELESTE_DOTNET_URL__" in boot
     assert "dotnet-vanilla.js" in boot
     assert (SITE / "_framework" / "dotnet-vanilla.js").is_file()
@@ -71,6 +71,11 @@ def main() -> None:
     assert "installEverestRuntime(root, manifest.everestRuntime)" in boot
     assert "await removeObsoleteMods(root, mods)" in boot
     assert "PatchCeleste(true)" in boot
+    assert "launcher-v2" in boot
+    assert "markerValue === manifest.everestRuntime.id" in boot
+    assert "prepatched-everest-ready-v1" not in boot
+    assert "globalThis.__CELESTE_LAUNCHER_BRANDING__" in boot
+    assert "name: 'Hell Gym'" in boot
     print("PASS: exact 10-archive mod list and official Everest 1.6722.0 runtime.")
 
 if __name__ == "__main__":
