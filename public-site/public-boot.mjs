@@ -339,7 +339,7 @@ async function start() {
     url: 'https://github.com/a-faus/celeste-hell-gym',
   };
   globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v7', import.meta.url).href;
-  await import('./assets/app-CIhb_M9T.js?hell-gym-mods-v7');
+  await import('./assets/app-CIhb_M9T.js?hell-gym-mods-v8');
   await waitForGameReady();
 
   const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}-launcher-v3`;
