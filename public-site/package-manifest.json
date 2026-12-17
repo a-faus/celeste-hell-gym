@@ -127,7 +127,7 @@
   "requiredMods": [
     {
       "id": "hell-gym-v1.1.0",
-      "url": "https://gamebanana.com/mmdl/550829",
+      "url": "https://filecache20.gamebanana.com/mods/hellgym_dda0a.zip",
       "file": "HellGym.zip",
       "label": "Hell Gym",
       "version": "1.1.0",
@@ -136,7 +136,7 @@
     },
     {
       "id": "vivhelper-v1.14.10",
-      "url": "https://gamebanana.com/mmdl/1374906",
+      "url": "https://filecache36.gamebanana.com/mods/vivhelper.zip",
       "file": "VivHelper.zip",
       "label": "VivHelper",
       "version": "1.14.10",
@@ -154,7 +154,7 @@
     },
     {
       "id": "cherryhelper-v1.8.2",
-      "url": "https://gamebanana.com/mmdl/1471329",
+      "url": "https://filecache43.gamebanana.com/mods/cherryhelper_v182.zip",
       "file": "CherryHelper.zip",
       "label": "Cherry Helper",
       "version": "1.8.2",
@@ -163,7 +163,7 @@
     },
     {
       "id": "lunatichelper-v1.1.1",
-      "url": "https://gamebanana.com/mmdl/466257",
+      "url": "https://filecache53.gamebanana.com/mods/lunatichelper-111_eeddc.zip",
       "file": "LunaticHelper.zip",
       "label": "Lunatic Helper",
       "version": "1.1.1",
@@ -172,7 +172,7 @@
     },
     {
       "id": "outcastoutbackhelper-v1.7.3",
-      "url": "https://gamebanana.com/mmdl/1115940",
+      "url": "https://filecache47.gamebanana.com/mods/outbackhelper_v173.zip",
       "file": "OutcastOutbackHelper.zip",
       "label": "Outcast Outback Helper",
       "version": "1.7.3",
@@ -181,7 +181,7 @@
     },
     {
       "id": "communalhelper-v1.25.10",
-      "url": "https://gamebanana.com/mmdl/1834781",
+      "url": "https://filecache41.gamebanana.com/mods/communalhelper-v12510.zip",
       "file": "CommunalHelper.zip",
       "label": "Communal Helper",
       "version": "1.25.10",
@@ -190,7 +190,7 @@
     },
     {
       "id": "shroomhelper-v1.2.10",
-      "url": "https://gamebanana.com/mmdl/1361856",
+      "url": "https://filecache42.gamebanana.com/mods/shroomhelper_v1210.zip",
       "file": "ShroomHelper.zip",
       "label": "Shroom Helper",
       "version": "1.2.10",
@@ -199,7 +199,7 @@
     },
     {
       "id": "extendedvariantmode-v0.51.3",
-      "url": "https://gamebanana.com/mmdl/1914263",
+      "url": "https://filecache40.gamebanana.com/mods/extendedvariantmode-74db130a.zip",
       "file": "ExtendedVariantMode.zip",
       "label": "Extended Variant Mode",
       "version": "0.51.3",
@@ -208,7 +208,7 @@
     },
     {
       "id": "djmaphelper-v1.13.4",
-      "url": "https://gamebanana.com/mmdl/1036311",
+      "url": "https://filecache36.gamebanana.com/mods/djmaphelper_v1134.zip",
       "file": "DJMapHelper.zip",
       "label": "DJ Map Helper",
       "version": "1.13.4",
