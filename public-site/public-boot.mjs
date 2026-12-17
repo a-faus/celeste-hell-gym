@@ -213,6 +213,9 @@ async function installEverestRuntime(root, pkg) {
 async function waitForGameReady(timeoutMs = 5 * 60 * 1000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
+    if (globalThis.__CELESTE_RUNTIME_ERROR__) {
+      throw new Error(`Celeste runtime initialization failed: ${globalThis.__CELESTE_RUNTIME_ERROR__}`);
+    }
     if (globalThis.gameState?.ready === true) return;
     await new Promise(resolve => setTimeout(resolve, 250));
   }
@@ -314,8 +317,8 @@ async function start() {
   await writeText(root, '.PublicGameReady', 'hell-gym-ready-v1');
   progress.value = 100;
   status.textContent = 'Starting the browser game runtime…';
-  globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v3', import.meta.url).href;
-  await import('./assets/app-Cw44jw9f.js?hell-gym-mods-v3');
+  globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v4', import.meta.url).href;
+  await import('./assets/app-DPt8x-2u.js?hell-gym-mods-v4');
   await waitForGameReady();
 
   const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}`;
