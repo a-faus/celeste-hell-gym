@@ -4,7 +4,7 @@ import {migrateSharedSaves, installSaveRouting, withSaveSession} from './shared-
 
 const MODE = 'hell-gym';
 const NAMESPACE = 'public-celeste-ranked-v1';
-const MANIFEST_URL = './package-manifest.json?hell-gym-package-v1';
+const MANIFEST_URL = './package-manifest.json?hell-gym-package-v2';
 const DISPLAY_NAME = "Hell Gym";
 const EXPECTED_MOD_COUNT = 10;
 const status = document.querySelector('#status');
@@ -418,7 +418,7 @@ async function start() {
   // This marker must change whenever the browser patcher changes its Everest
   // integration. Earlier launchers could reuse a vanilla Webleste patch here,
   // which boots the game while silently skipping Everest and every installed map.
-  const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}-everest-v9`;
+  const patchMarker = `.PublicPatch-${manifest.everestRuntime.id}-everest-v10`;
 	await backupAndRemoveLegacyCelesteDll(root);
   prepareExecutablePatchSource();
   let patched = false;
@@ -430,7 +430,7 @@ async function start() {
     const everest = await root.getDirectoryHandle('Celeste').then(folder => folder.getDirectoryHandle('Everest'));
     const runtimeAssembly = await everest.getFileHandle('Celeste.Mod.mm.dll');
     const runtimeFile = await runtimeAssembly.getFile();
-    patched = markerValue === `${manifest.everestRuntime.id}:everest-v9` && assemblyFile.size > 0 &&
+    patched = markerValue === `${manifest.everestRuntime.id}:everest-v10` && assemblyFile.size > 0 &&
       runtimeFile.size > 0 && await hashHex(await runtimeFile.arrayBuffer()) === manifest.everestRuntime.assemblySha256;
   } catch (error) {
     if (!['NotFoundError', 'TypeMismatchError'].includes(error.name)) throw error;
@@ -449,7 +449,7 @@ async function start() {
       await root.removeEntry('.PublicCelesteAssembly-v1').catch(() => {});
       throw new Error(`Webleste could not patch this Celeste file with Everest ${manifest.everestRuntime.version}. Retry with the clean original, such as orig/Celeste.exe from an Everest install.`);
     }
-    await writeText(root, patchMarker, `${manifest.everestRuntime.id}:everest-v9`);
+    await writeText(root, patchMarker, `${manifest.everestRuntime.id}:everest-v10`);
     status.textContent = 'Restarting Celeste to load the verified Everest runtime…';
     location.reload();
     return;

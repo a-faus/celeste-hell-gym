@@ -22,8 +22,8 @@ def sha256(path: Path) -> str:
 def main() -> None:
     manifest = json.loads((SITE / "package-manifest.json").read_text(encoding="utf-8"))
     runtime = manifest["everestRuntime"]
-    assert runtime["id"] == "everest-framework-v2-6722"
-    assert runtime["version"] == "1.6722.0"
+    assert runtime["id"] == "everest-framework-v1-6696"
+    assert runtime["version"] == "1.6696.0"
     assert len(runtime["chunks"]) == 1
     chunk = runtime["chunks"][0]
     archive = SITE / chunk["url"].removeprefix("./")
@@ -84,7 +84,7 @@ def main() -> None:
     assert (SITE / "_framework" / "dotnet-vanilla.js").is_file()
     page = (SITE / "game.html").read_text(encoding="utf-8")
     assert "assets/app-C4OZP-O4.css" in page
-    assert "public-boot.mjs?hell-gym-mods-v46" in page
+    assert "public-boot.mjs?hell-gym-mods-v47" in page
     assert "await root.getFileHandle('.ContentExists', {create:true})" in boot
     assert "fs.readdir('/libsdl/Celeste/Mods')" in boot
     assert "fs.readFile(`/libsdl/Celeste/Mods/${pkg.file}`)" in boot
@@ -105,7 +105,7 @@ def main() -> None:
     assert 'installSaveRouting("hell-gym")' in runtime
     assert '"name": "dotnet.native.hell-gym-v1.js"' in (SITE / "_framework" / "dotnet-vanilla.js").read_text(encoding="utf-8")
     assert "PatchCeleste(true)" in boot
-    assert "everest-v9" in boot
+    assert "everest-v10" in boot
     assert "markerValue === pkg.id" in boot
     assert "await syncEverestLoaderAssemblies(root)" in boot
     saves = (SITE / "shared-saves.mjs").read_text(encoding="utf-8")
@@ -116,7 +116,7 @@ def main() -> None:
     assert "prepatched-everest-ready-v1" not in boot
     assert "globalThis.__CELESTE_LAUNCHER_BRANDING__" in boot
     assert "name: 'Hell Gym'" in boot
-    print("PASS: exact 10-archive mod list and official Everest 1.6722.0 runtime.")
+    print("PASS: exact 10-archive mod list and official Everest 1.6696.0 runtime.")
 
 if __name__ == "__main__":
     main()

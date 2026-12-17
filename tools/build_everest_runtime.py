@@ -1,4 +1,4 @@
-"""Build the browser-compatible Everest 1.6722.0 runtime package.
+"""Build the browser-compatible Everest 1.6696.0 runtime package.
 
 The archive keeps Webleste's browser-specific runtime dependencies and overlays
 the official Everest stable runtime. Its CustomCeleste assembly is only the
@@ -18,8 +18,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "public-site"
-PACKAGE_ID = "everest-framework-v1-6722"
-EVEREST_VERSION = "1.6722.0"
+PACKAGE_ID = "everest-framework-v1-6696"
+EVEREST_VERSION = "1.6696.0"
 
 
 def clean_name(raw: str) -> str:
@@ -143,6 +143,8 @@ def build(archive: Path, browser_runtime: Path, base_chunk: Path) -> dict:
     entry = {
         "id": PACKAGE_ID,
         "version": EVEREST_VERSION,
+        "assemblySha256": hashlib.sha256(selected["Celeste/Everest/Celeste.Mod.mm.dll"]).hexdigest(),
+        "hookSha256": hashlib.sha256(selected["Celeste/Everest/MMHOOK_Celeste.dll"]).hexdigest(),
         "bytes": len(data),
         "files": len(included),
         "chunks": [{
