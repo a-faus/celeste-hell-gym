@@ -10,17 +10,21 @@ The launcher installs only the following map and helper archives, plus the map-s
 
 - Hell Gym 1.1.0
 - VivHelper 1.14.10
-- Maddie's Helping Hand 1.40.10
+- Maddie's Helping Hand 1.40.10 browser compatibility build
 - Cherry Helper 1.8.2
 - Lunatic Helper 1.1.1
 - Outcast Outback Helper 1.7.3
 - Communal Helper 1.25.10
 - Shroom Helper 1.2.10
-- Extended Variant Mode 0.51.3
+- Extended Variant Mode 0.51.3 browser compatibility build
 - DJ Map Helper 1.13.4
 - Hell Gym map-start module
 
 The official Hell Gym archive lists nine required helpers. The selected helper packages meet those minimum versions and use Everest or EverestCore, which is supplied by the pinned runtime. Everest is runtime support, not an extra mod archive.
+
+## Browser compatibility adjustments
+
+Two required helper archives are rebuilt from their MIT-licensed source releases for this WebAssembly browser runtime. [Maddie's Helping Hand 1.40.10 source](https://github.com/maddie480/MaddieHelpingHand/tree/1.40.10) omits the sideways jump-through surface-sound hook that crashes in this runtime. Its movement and collision hooks remain enabled. [Extended Variant Mode 0.51.3 source](https://github.com/maddie480/ExtendedVariantMode/tree/0.51.3) omits only the JumpDuration rebound hook that crashes in this runtime. All other JumpDuration hooks remain enabled. The archives include their licenses and a compatibility note. Other launchers continue to use their official packages.
 
 ## Browser storage
 

@@ -11,7 +11,7 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "public-site"
 
-EXPECTED_LABELS = ["Hell Gym", "VivHelper", "Maddie's Helping Hand", "Cherry Helper", "Lunatic Helper", "Outcast Outback Helper", "Communal Helper", "Shroom Helper", "Extended Variant Mode", "DJ Map Helper", "Hell Gym Auto-Start"]
+EXPECTED_LABELS = ["Hell Gym", "VivHelper", "Maddie's Helping Hand (browser compatibility build)", "Cherry Helper", "Lunatic Helper", "Outcast Outback Helper", "Communal Helper", "Shroom Helper", "Extended Variant Mode (browser compatibility build)", "DJ Map Helper", "Hell Gym Auto-Start"]
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -53,7 +53,19 @@ def main() -> None:
     mods = manifest["requiredMods"]
     assert [item["label"] for item in mods] == EXPECTED_LABELS
     assert len({item["file"] for item in mods}) == len(mods)
-    assert all(item["url"].startswith("https://filecache") for item in mods[:-1])
+    assert mods[2]["url"] == "./mods/MaxHelpingHand.zip"
+    assert mods[8]["url"] == "./mods/ExtendedVariantMode.zip"
+    assert all(item["url"].startswith("https://filecache") for index, item in enumerate(mods[:-1]) if index not in {2, 8})
+    for index, filename in ((2, "MaxHelpingHand.zip"), (8, "ExtendedVariantMode.zip")):
+        package_path = SITE / "mods" / filename
+        package = mods[index]
+        assert package_path.is_file() and package_path.stat().st_size == package["size"]
+        assert sha256(package_path) == package["sha256"]
+        with zipfile.ZipFile(package_path) as archive:
+            names = set(archive.namelist())
+            assert "LICENSE" in names and "BROWSER-COMPATIBILITY.txt" in names
+            assert not any(name.lower().endswith(".pdb") for name in names)
+    assert manifest["browserCompatibility"]["desktopLaunchersUseOfficialArchives"] is True
     auto_start = mods[-1]
     auto_archive = SITE / auto_start["url"].removeprefix("./")
     assert auto_start["url"] == "./mods/MapAutoStart.zip"
@@ -102,7 +114,7 @@ def main() -> None:
     assert (SITE / "_framework" / "dotnet-vanilla.js").is_file()
     page = (SITE / "game.html").read_text(encoding="utf-8")
     assert "assets/app-C4OZP-O4.css" in page
-    assert "public-boot.mjs?hell-gym-mods-v51" in page
+    assert "public-boot.mjs?hell-gym-mods-v52" in page
     assert "opens Hell Gym after setup" in page
     assert "await root.getFileHandle('.ContentExists', {create:true})" in boot
     assert "fs.readdir('/libsdl/Celeste/Mods')" in boot

@@ -146,13 +146,13 @@
       "sha256": "9a95f51659ccfcb78404f9610307918d6114fc824298fbb8493651ec7c80215a"
     },
     {
-      "id": "maxhelpinghand-v1.40.10",
-      "url": "https://filecache28.gamebanana.com/mods/maddiehelpinghand-f9c4ea04.zip",
+      "id": "maxhelpinghand-v1.40.10-web-compat-1",
+      "url": "./mods/MaxHelpingHand.zip",
       "file": "MaxHelpingHand.zip",
-      "label": "Maddie's Helping Hand",
+      "label": "Maddie's Helping Hand (browser compatibility build)",
       "version": "1.40.10",
-      "size": 964295,
-      "sha256": "d5257cb3da742165c6b051805220d72cd0c52f6b35c5de747513a543c17b4bf1"
+      "size": 892319,
+      "sha256": "2e0d6f4099b9ade3da4d88edde5f2787bfe42f00a0e932f9f0930c8a3d07fd77"
     },
     {
       "id": "cherryhelper-v1.8.2",
@@ -200,13 +200,13 @@
       "sha256": "6a2c3eacc68353c0f8bb69bb9b59ca62128e6d3f54ff38a8ff1f282f0cdd97d7"
     },
     {
-      "id": "extendedvariantmode-v0.51.3",
-      "url": "https://filecache40.gamebanana.com/mods/extendedvariantmode-74db130a.zip",
+      "id": "extendedvariantmode-v0.51.3-web-compat-1",
+      "url": "./mods/ExtendedVariantMode.zip",
       "file": "ExtendedVariantMode.zip",
-      "label": "Extended Variant Mode",
+      "label": "Extended Variant Mode (browser compatibility build)",
       "version": "0.51.3",
-      "size": 506228,
-      "sha256": "7e704b37bb7d49bb489fd0558ae900b81a539d8b37c544a6a58341cdb469eb13"
+      "size": 443295,
+      "sha256": "1e270011b6d4070ef2608066978d833e6037c4662b190144e4e378fbb9136cc2"
     },
     {
       "id": "djmaphelper-v1.13.4",
@@ -230,5 +230,22 @@
     "url": "https://a-faus.github.io/celeste-browser/data/Celeste.exe",
     "size": 2573824,
     "sha256": "3ee734ec8c767f638e9a7c2cbc07109f0a0bf1eb1973dbe447e99144ca9e7dd9"
+  },
+  "browserCompatibility": {
+    "sourceBuilds": [
+      {
+        "name": "Maddie's Helping Hand",
+        "version": "1.40.10",
+        "source": "https://github.com/maddie480/MaddieHelpingHand/tree/1.40.10",
+        "change": "Skips only the unsupported sideways jump-through surface-sound detour."
+      },
+      {
+        "name": "Extended Variant Mode",
+        "version": "0.51.3",
+        "source": "https://github.com/maddie480/ExtendedVariantMode/tree/0.51.3",
+        "change": "Skips only the unsupported JumpDuration rebound detour."
+      }
+    ],
+    "desktopLaunchersUseOfficialArchives": true
   }
 }
