@@ -76,7 +76,7 @@ def main() -> None:
         assert b"DLL: PublicMapLauncher.dll" in package.read("everest.yaml")
         assert "lennygold/gym/1-Creepypasta".encode("utf-16le") in package.read("PublicMapLauncher.dll")
         assert "Hell Gym map assets found".encode("utf-16le") in package.read("PublicMapLauncher.dll")
-        assert "InitializeDebugMode".encode("utf-16le") in package.read("PublicMapLauncher.dll")
+        assert b"InitializeDebugMode" in package.read("PublicMapLauncher.dll")
     assert all("/mmdl/" not in item["url"] and "files.gamebanana.com" not in item["url"] for item in mods)
     boot = (SITE / "public-boot.mjs").read_text(encoding="utf-8")
     assert "public-celeste-ranked-v1" in boot
