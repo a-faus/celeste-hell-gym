@@ -106,7 +106,7 @@ def main() -> None:
     assert "Celeste runtime initialization failed" in app
     assert "Unexpected files in the temporary Celeste folder" not in app
     assert app_path.name in boot
-    assert f"{app_path.name}?hell-gym-mods-v40" in boot
+    assert f"{app_path.name}?hell-gym-mods-v41" in boot
     assert "const EXPECTED_MOD_COUNT = 11;" in boot
     assert "__CELESTE_LAUNCHER_MODE__ = MODE" in boot
     assert "__CELESTE_DOTNET_URL__" in boot

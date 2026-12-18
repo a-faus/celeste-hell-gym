@@ -444,7 +444,7 @@ async function start() {
   };
   globalThis.__CELESTE_LAUNCHER_MODE__ = MODE;
   globalThis.__CELESTE_DOTNET_URL__ = new URL('./_framework/dotnet-vanilla.js?hell-gym-runtime-v9', import.meta.url).href;
-  await import('./assets/app-BCV-eeaS.js?hell-gym-mods-v40');
+  await import('./assets/app-BCV-eeaS.js?hell-gym-mods-v41');
   await waitForGameReady();
 
   const fs = globalThis.wasm?.Module?.FS;
