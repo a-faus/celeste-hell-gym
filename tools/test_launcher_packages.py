@@ -5,12 +5,13 @@ import gzip
 import hashlib
 import json
 import tarfile
+import zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "public-site"
 
-EXPECTED_LABELS = ["Hell Gym", "VivHelper", "Maddie's Helping Hand", "Cherry Helper", "Lunatic Helper", "Outcast Outback Helper", "Communal Helper", "Shroom Helper", "Extended Variant Mode", "DJ Map Helper"]
+EXPECTED_LABELS = ["Hell Gym", "VivHelper", "Maddie's Helping Hand", "Cherry Helper", "Lunatic Helper", "Outcast Outback Helper", "Communal Helper", "Shroom Helper", "Extended Variant Mode", "DJ Map Helper", "Hell Gym Auto-Start"]
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -52,7 +53,16 @@ def main() -> None:
     mods = manifest["requiredMods"]
     assert [item["label"] for item in mods] == EXPECTED_LABELS
     assert len({item["file"] for item in mods}) == len(mods)
-    assert all(item["url"].startswith("https://filecache") for item in mods)
+    assert all(item["url"].startswith("https://filecache") for item in mods[:-1])
+    auto_start = mods[-1]
+    auto_archive = SITE / auto_start["url"].removeprefix("./")
+    assert auto_start["url"] == "./mods/MapAutoStart.zip"
+    assert auto_archive.is_file() and auto_archive.stat().st_size == auto_start["size"]
+    assert sha256(auto_archive) == auto_start["sha256"]
+    with zipfile.ZipFile(auto_archive) as package:
+        assert set(package.namelist()) == {"everest.yaml", "PublicMapLauncher.dll"}
+        assert b"DLL: PublicMapLauncher.dll" in package.read("everest.yaml")
+        assert "lennygold/gym".encode("utf-16le") in package.read("PublicMapLauncher.dll")
     assert all("/mmdl/" not in item["url"] and "files.gamebanana.com" not in item["url"] for item in mods)
     boot = (SITE / "public-boot.mjs").read_text(encoding="utf-8")
     assert "public-celeste-ranked-v1" in boot
@@ -85,13 +95,15 @@ def main() -> None:
     assert "Unexpected files in the temporary Celeste folder" not in app
     assert app_path.name in boot
     assert f"{app_path.name}?hell-gym-mods-v40" in boot
+    assert "const EXPECTED_MOD_COUNT = 11;" in boot
     assert "__CELESTE_LAUNCHER_MODE__ = MODE" in boot
     assert "__CELESTE_DOTNET_URL__" in boot
     assert "dotnet-vanilla.js" in boot
     assert (SITE / "_framework" / "dotnet-vanilla.js").is_file()
     page = (SITE / "game.html").read_text(encoding="utf-8")
     assert "assets/app-C4OZP-O4.css" in page
-    assert "public-boot.mjs?hell-gym-mods-v50" in page
+    assert "public-boot.mjs?hell-gym-mods-v51" in page
+    assert "opens Hell Gym after setup" in page
     assert "await root.getFileHandle('.ContentExists', {create:true})" in boot
     assert "fs.readdir('/libsdl/Celeste/Mods')" in boot
     assert "fs.readFile(`/libsdl/Celeste/Mods/${pkg.file}`)" in boot
@@ -129,7 +141,7 @@ def main() -> None:
     assert "prepatched-everest-ready-v1" not in boot
     assert "globalThis.__CELESTE_LAUNCHER_BRANDING__" in boot
     assert "name: 'Hell Gym'" in boot
-    print("PASS: exact 10-archive mod list and official Everest 1.6771.0 runtime.")
+    print("PASS: exact 11-archive mod list, Hell Gym auto-start package, and Everest 1.6771.0 runtime.")
 
 if __name__ == "__main__":
     main()

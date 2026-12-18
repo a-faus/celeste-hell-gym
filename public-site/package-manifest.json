@@ -216,6 +216,14 @@
       "version": "1.13.4",
       "size": 433079,
       "sha256": "95ab02d657213031b70c3079738b21be399e567ca8a32b1fe8e8effc0778eedb"
+    },
+    {
+      "id": "map-autostart-hell-gym-v1",
+      "label": "Hell Gym Auto-Start",
+      "file": "MapAutoStart.zip",
+      "url": "./mods/MapAutoStart.zip",
+      "size": 2838,
+      "sha256": "72e996d355e173e6e399465f5538f6d894d1a9f78aa936ddaf9b0e2d6d168b26"
     }
   ],
   "celesteExecutable": {

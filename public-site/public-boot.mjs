@@ -4,9 +4,9 @@ import {migrateSharedSaves, installSaveRouting, withSaveSession} from './shared-
 
 const MODE = 'hell-gym';
 const NAMESPACE = 'public-celeste-ranked-v1';
-const MANIFEST_URL = './package-manifest.json?hell-gym-package-v3';
+const MANIFEST_URL = './package-manifest.json?hell-gym-package-v4';
 const DISPLAY_NAME = "Hell Gym";
-const EXPECTED_MOD_COUNT = 10;
+const EXPECTED_MOD_COUNT = 11;
 const status = document.querySelector('#status');
 const progress = document.querySelector('#progress');
 const title = document.querySelector('#title');
