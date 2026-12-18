@@ -218,12 +218,12 @@
       "sha256": "95ab02d657213031b70c3079738b21be399e567ca8a32b1fe8e8effc0778eedb"
     },
     {
-      "id": "map-autostart-hell-gym-v3",
+      "id": "map-autostart-hell-gym-v4",
       "label": "Hell Gym Auto-Start",
       "file": "MapAutoStart.zip",
       "url": "./mods/MapAutoStart.zip",
-      "size": 3440,
-      "sha256": "ac03f7110ad0591e65c0c1a670edb6209d0dfccdf6a10e6182a7773740ed5b95"
+      "size": 3702,
+      "sha256": "e85d8c06edec57a2f2219a4a9727e615063d9e7f43a210e0580aabed84ac77a3"
     }
   ],
   "celesteExecutable": {
